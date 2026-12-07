@@ -1,0 +1,186 @@
+:root {
+  --ink: #1d261f;
+  --muted: #5b675e;
+  --green: #316b42;
+  --deep: #1e3b29;
+  --gold: #c9ab6a;
+  --gold-soft: #e6d6ae;
+  --rule: #d8ddd8;
+  --mist: #f3f6f3;
+  --paper: #ffffff;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-variant-numeric: oldstyle-nums;
+}
+
+a { color: var(--green); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2 { font-weight: normal; text-wrap: balance; }
+.lede, .games-head p, .closing p, .feature p { text-wrap: pretty; }
+p { margin: 0 0 1rem; }
+
+.wrap { width: min(100% - 3rem, 37rem); margin-left: auto; margin-right: auto; }
+.home .wrap { width: min(100% - 3rem, 63rem); }
+
+/* Header: the mark and name, two links, and the double rule. */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px double var(--green);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+.brand img { width: 34px; height: 34px; }
+.masthead nav { display: flex; gap: 1.25rem; font-size: 1rem; }
+.masthead nav a { color: var(--muted); text-decoration: none; }
+.masthead nav a:hover,
+.masthead nav a[aria-current="page"] { color: var(--green); }
+
+/* Text pages (privacy, support). */
+main.text { padding-top: 2.5rem; padding-bottom: 1rem; }
+.text h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 0.4rem; }
+.text h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.2rem 0 0.4rem; color: var(--green); }
+.dateline { color: var(--muted); font-style: italic; margin-bottom: 2rem; }
+.faq h2 { font-size: 1.2rem; }
+.nowrap { white-space: nowrap; }
+
+/* A phone, drawn around a screenshot. */
+.phone {
+  margin: 0;
+  width: 100%;
+  max-width: 290px;
+  padding: 9px;
+  border-radius: 48px;
+  background: #121714;
+  box-shadow: 0 1px 0 1px #2b332e inset, 0 30px 60px -30px rgba(20, 40, 26, 0.45);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 39px; }
+
+/* Home: hero. */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+.hero h1 { font-size: 4.6rem; line-height: 1.02; letter-spacing: -0.015em; margin: 0 0 1.25rem; }
+.lede { font-size: 1.45rem; line-height: 1.45; color: var(--ink); max-width: 26rem; margin-bottom: 1.5rem; }
+.hero-note { color: var(--muted); font-style: italic; }
+.hero-phone { max-width: 310px; }
+
+/* Home: the games, on a deep green band, grouped as the app groups them. */
+.games {
+  background: var(--deep);
+  color: #f4efe2;
+  padding: 7rem 0 6.5rem;
+}
+.games-head { text-align: center; max-width: 44rem; margin: 0 auto 4.5rem; }
+.games h2 {
+  color: #ffffff;
+  font-size: clamp(2.8rem, 5.4vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.1rem;
+}
+.games-head p { color: var(--gold-soft); font-size: 1.3rem; font-style: italic; line-height: 1.5; margin: 0; }
+.groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem; align-items: start; }
+.group h3 {
+  font-weight: normal;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  margin: 0;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(201, 171, 106, 0.55);
+}
+.group ul { list-style: none; margin: 0; padding: 0; }
+.group li { padding: 1.1rem 0 1.05rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.group .game { display: block; color: #ffffff; font-size: 1.6rem; line-height: 1.2; }
+.group .what { display: block; color: #b9c8bd; font-size: 1rem; margin-top: 0.3rem; }
+
+/* Home: three screenshots with a line each, alternating sides. */
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 5.5rem;
+}
+.feature .phone { max-width: 270px; justify-self: center; }
+.feature-copy { max-width: 24rem; justify-self: center; }
+.feature:nth-of-type(odd) .phone { order: 2; }
+.feature h2 { font-size: 2.7rem; line-height: 1.1; margin: 0 0 0.9rem; color: var(--ink); }
+.feature p { color: var(--muted); font-size: 1.25rem; line-height: 1.6; }
+
+.closing {
+  text-align: center;
+  padding-top: 6rem;
+  padding-bottom: 1rem;
+}
+.closing p { max-width: 32rem; margin-left: auto; margin-right: auto; }
+.closing p:first-child { font-size: 1.3rem; font-style: italic; }
+
+.site-footer { background: var(--deep); color: #b9c8bd; margin-top: 6rem; padding: 3.5rem 0 3rem; font-size: 0.95rem; }
+.footer-inner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem 3rem; }
+.footer-brand { display: flex; align-items: center; gap: 0.75rem; color: #ffffff; text-decoration: none; }
+.footer-brand img { width: 40px; height: 40px; filter: brightness(0) invert(1); }
+.footer-brand span { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.95rem; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem 2rem; }
+.site-footer a { color: #e7eee9; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-legal { grid-column: 1 / -1; margin: 0; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.85rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 2.5rem; padding-bottom: 3.5rem; gap: 2.5rem; }
+  .hero h1 { font-size: 3rem; }
+  .lede { margin-left: auto; margin-right: auto; font-size: 1.3rem; }
+  .hero-phone { justify-self: center; max-width: 270px; }
+  .feature { grid-template-columns: 1fr; gap: 2rem; padding-top: 4rem; text-align: center; }
+  .feature .phone, .feature:nth-of-type(odd) .phone { order: 0; max-width: 250px; }
+  .games { padding: 4.5rem 0; }
+  .games-head { margin-bottom: 2.5rem; }
+  .groups { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-links { justify-content: flex-start; }
+}
+
+@media (max-width: 30rem) {
+  body { font-size: 1.0625rem; }
+  .wrap, .home .wrap { width: calc(100% - 2.5rem); }
+  .masthead { padding-top: 1.25rem; }
+  .brand { font-size: 0.8rem; letter-spacing: 0.12em; gap: 0.5rem; }
+  .brand img { width: 28px; height: 28px; }
+  .masthead nav { gap: 1rem; font-size: 0.95rem; }
+  .text h1 { font-size: 2rem; }
+  .hero h1 { font-size: 2.6rem; }
+  .feature h2 { font-size: 1.8rem; }
+}
